@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Configurador de Apache HTTP Server para Debian y Ubuntu">
+<title>Consola HTTP · Apache 2</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<div class="layout">
+<aside>
+  <div class="brand"><span aria-hidden="true">›_</span><div>Consola HTTP<small>Apache HTTP Server</small></div></div>
+  <nav aria-label="Configuración">
+    <a href="#sitio" aria-current="page">Sitio principal</a>
+    <a href="#accesos">Permisos y alias</a>
+    <a href="#usuarios">Espacios personales</a>
+    <a href="#operacion">Operación</a>
+  </nav>
+  <footer>Apache 2.4 · Debian / Ubuntu</footer>
+</aside>
+<main>
+  <header><div><h1>Configuración HTTP</h1><p>Prepara la configuración de Apache para tu intranet.</p></div><button id="download" class="primary">Descargar configuración</button></header>
+  <div class="workspace">
+    <form id="editor" autocomplete="off">
+      <section id="sitio">
+        <h2>Sitio principal</h2>
+        <p>Define el nombre del servidor y los archivos que servirá.</p>
+        <div class="fields">
+          <label>Nombre del servidor <input name="host" required value="intranet.example.org" spellcheck="false"></label>
+          <label>Puerto HTTP <input name="port" type="number" min="1" max="65535" required value="80"></label>
+          <label class="wide">Raíz de documentos <code>DocumentRoot</code><input name="root" required value="/var/www/html" spellcheck="false"></label>
+          <label class="wide">Archivos de inicio <code>DirectoryIndex</code><input name="index" required value="index.html" spellcheck="false"><small>Separa los nombres con espacios, en orden de prioridad.</small></label>
+          <label class="wide">Registro de errores<input name="log" required value="/var/log/apache2/error.log" spellcheck="false"></label>
+        </div>
+      </section>
+      <section id="accesos" hidden>
+        <h2>Permisos y alias</h2>
+        <p>Configura el acceso a directorios y archivos, y crea rutas de acceso alternativas.</p>
+        <fieldset><legend>Directorio principal</legend><div id="root-policy"></div></fieldset>
+        <div id="rules"></div>
+        <div class="actions"><button type="button" data-add="directory">Añadir directorio</button><button type="button" data-add="file">Añadir archivo</button><button type="button" data-add="alias">Añadir alias</button></div>
+      </section>
+      <section id="usuarios" hidden>
+        <h2>Espacios personales</h2>
+        <p>Publica espacios de usuarios y departamentos mediante <code>mod_userdir</code>.</p>
+        <label class="check"><input type="checkbox" name="userdir"> Habilitar espacios personales</label>
+        <div id="user-settings" hidden>
+          <label>Carpeta en el directorio personal<input name="userFolder" value="public_html" spellcheck="false"></label>
+          <label>Cuentas habilitadas<input name="accounts" placeholder="javier informatica" spellcheck="false"><small>Indica los usuarios y departamentos separados por espacios.</small></label>
+          <p>Crea la carpeta y el archivo de inicio en cada cuenta. Apache necesita permiso de lectura en los archivos y de paso en los directorios de la ruta.</p>
+          <div id="spaces"></div>
+        </div>
+      </section>
+      <section id="operacion" hidden>
+        <h2>Operación del servicio</h2>
+        <p>Ejecuta estos comandos en el equipo Linux donde está instalado Apache.</p>
+        <p>Crea la raíz de documentos y añade uno de los archivos de inicio antes de comprobar la respuesta HTTP.</p>
+        <div id="commands"></div>
+        <details><summary>Resolución de nombres</summary><p>Configura el nombre del servidor en el DNS interno o vincúlalo a la IP en <code>/etc/hosts</code> de cada cliente de prueba.</p></details>
+        <details><summary>Archivos de Apache</summary><p><code>apache2.conf</code> carga los módulos de <code>mods-enabled</code>, los puertos de <code>ports.conf</code> y los sitios habilitados en <code>sites-enabled</code>.</p></details>
+      </section>
+    </form>
+    <article class="preview">
+      <div class="preview-head"><div><h2>Vista previa</h2><code>intranet.conf</code></div><button id="copy">Copiar</button></div>
+      <pre tabindex="0"><code id="config"></code></pre>
+      <div class="preview-foot"><span id="status" role="status"></span><span>Apache 2.4</span></div>
+    </article>
+  </div>
+  <div id="notice" role="status"></div>
+</main>
+</div>
+</html>
